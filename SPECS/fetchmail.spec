@@ -1,18 +1,13 @@
 Summary: A remote mail retrieval and forwarding utility
 Name: fetchmail
-Version: 6.3.26
-Release: 19%{?dist}
+Version: 6.4.24
+Release: 1%{?dist}
 Source0: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.xz
 Source1: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.xz.asc
 # systemd service file
 Source2: fetchmail.service
 # example configuration file
 Source3: fetchmailrc.example
-# Improves SSL related options
-Patch0: fetchmail-6.3.26-ssl-backport.patch
-# Minor fixes of inacurracies in options, usage message and man page (accepted upstream)
-Patch1: fetchmail-6.3.26-options-usage-manpage.patch
-Patch2: fetchmail-6.3.24-sslv3-in-ssllib-check.patch
 URL: http://www.fetchmail.info/
 # For a breakdown of the licensing, see COPYING
 License: GPL+ and Public Domain
@@ -32,9 +27,6 @@ connections.
 
 %prep
 %setup -q
-%patch0 -p1 -b .ssl-backport
-%patch1 -p1 -b .options-usage-manpage
-%patch2 -p1 -b .sslv3-in-ssllib-check
 
 %build
 %configure --enable-POP3 --enable-IMAP --with-ssl --without-hesiod \
@@ -69,6 +61,10 @@ rm -f $RPM_BUILD_ROOT%{python3_sitelib}/fetchmailconf.py*
 %config(noreplace) %attr(0600, mail, mail) %{_sysconfdir}/fetchmailrc.example
 
 %changelog
+* Tue Dec 14 2021 Vitezslav Crhonek <vcrhonek@redhat.com> - 6.4.24-1
+- Update to fetchmail-6.4.24 (fixes CVE-2021-36386 and CVE-2021-39272)
+  Resolves: #1999275, #2002698
+
 * Wed Nov 28 2018 Vitezslav Crhonek <vcrhonek@redhat.com> - 6.3.26-19
 - Remove hesiod dependency
   Resolves: #1638490
